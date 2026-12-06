@@ -29,7 +29,7 @@ npm install
 npm start
 ```
 
-默认访问 `http://localhost:3000/technical-blog/`。
+默认访问 `http://localhost:3000/`。
 
 ## 构建与预览
 
@@ -45,12 +45,12 @@ npm run serve
 项目配置对应仓库：
 
 - GitHub 用户：`hugohu31`
-- 仓库名：`technical-blog`
-- 线上地址：`https://hugohu31.github.io/technical-blog/`
+- 仓库名：`hugohu31.github.io`
+- 线上地址：`https://hugohu31.github.io/`
 
 部署步骤：
 
-1. 在 GitHub 创建名为 `technical-blog` 的仓库。
+1. 在 GitHub 创建名为 `hugohu31.github.io` 的仓库。
 2. 将项目文件提交并推送到 `main` 分支。
 3. 打开仓库 Settings → Pages。
 4. 在 Build and deployment 中将 Source 设置为 **GitHub Actions**。

@@ -102,7 +102,7 @@ const config: Config = {
         { to: '/about', label: '关于', position: 'right' },
         { type: 'search', position: 'right' },
         {
-          href: 'https://github.com/hugohu31/technical-blog',
+          href: 'https://github.com/hugohu31/hugohu31.github.io',
           position: 'right',
           className: 'header-github-link',
           'aria-label': 'GitHub repository',
@@ -126,7 +126,7 @@ const config: Config = {
           items: [
             { label: '技术博客', to: '/blog' },
             { label: '关于本站', to: '/about' },
-            { label: 'GitHub', href: 'https://github.com/hugohu31/technical-blog' },
+            { label: 'GitHub', href: 'https://github.com/hugohu31/hugohu31.github.io' },
           ],
         },
       ],
