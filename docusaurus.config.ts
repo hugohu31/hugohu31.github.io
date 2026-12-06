@@ -49,7 +49,7 @@ const config: Config = {
         docs: {
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/hugohu31/technical-blog/tree/main/',
+          editUrl: 'https://github.com/hugohu31/hugohu31.github.io/tree/main/',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
         },
@@ -61,7 +61,7 @@ const config: Config = {
           postsPerPage: 10,
           blogTitle: '技术博客',
           blogDescription: '关于 C++、Linux、高性能网络、分布式系统与 GPU 计算的学习记录。',
-          editUrl: 'https://github.com/hugohu31/technical-blog/tree/main/',
+          editUrl: 'https://github.com/hugohu31/hugohu31.github.io/tree/main/',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
         },
