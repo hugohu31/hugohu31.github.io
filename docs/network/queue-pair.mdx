@@ -1,0 +1,38 @@
+---
+title: Queue Pair 状态机与交互演示
+description: 通过状态图理解 RDMA Queue Pair 的典型状态迁移。
+---
+
+import InteractiveCounter from '@site/src/components/InteractiveCounter';
+
+# Queue Pair 状态机
+
+RDMA QP（Queue Pair）由 Send Queue 和 Receive Queue 组成。以 RC（Reliable Connection）QP 为例，常见状态包括 Reset、Init、RTR（Ready to Receive）和 RTS（Ready to Send）。
+
+## 典型状态迁移
+
+```mermaid
+stateDiagram-v2
+    [*] --> RESET
+    RESET --> INIT: init attributes
+    INIT --> RTR: destination / receive attributes
+    RTR --> RTS: send attributes
+    RTS --> SQD: drain
+    SQD --> RTS: resume
+    RTS --> ERR: fatal error
+```
+
+具体属性要求取决于传输类型、设备能力和 verbs 实现；实际代码应以 `ibv_modify_qp` 的属性掩码及设备文档为准。
+
+## 状态迁移的理解练习
+
+下面的组件只是用于验证 MDX 可以嵌入 React 交互组件的示例，不代表真实 QP 状态机模拟器。
+
+<InteractiveCounter />
+
+## 进一步研究
+
+- 每次状态迁移需要设置哪些 QP 属性？
+- `ibv_modify_qp` 的 `attr_mask` 如何决定哪些字段生效？
+- RC、UC、UD 在连接语义和可靠性方面有何不同？
+- QP 与 CQ 的关联如何影响线程模型？

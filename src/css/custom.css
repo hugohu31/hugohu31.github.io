@@ -1,0 +1,201 @@
+@import "katex/dist/katex.min.css";
+
+:root {
+  --ifm-color-primary: #315b83;
+  --ifm-color-primary-dark: #2c5276;
+  --ifm-color-primary-darker: #294d6f;
+  --ifm-color-primary-darkest: #22405c;
+  --ifm-color-primary-light: #38648f;
+  --ifm-color-primary-lighter: #3c6996;
+  --ifm-color-primary-lightest: #4b78a5;
+  --ifm-font-family-base: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-code-font-size: 92%;
+  --ifm-global-radius: 8px;
+  --ifm-navbar-height: 64px;
+  --ifm-container-width-xl: 1320px;
+}
+
+html[data-theme='dark'] {
+  --ifm-color-primary: #8bb8e5;
+  --ifm-color-primary-dark: #6ca5dc;
+  --ifm-color-primary-darker: #5b9bd8;
+  --ifm-color-primary-darkest: #2f7cc9;
+  --ifm-color-primary-light: #aacbed;
+  --ifm-color-primary-lighter: #bbd6f0;
+  --ifm-color-primary-lightest: #e0edf8;
+}
+
+body {
+  letter-spacing: 0.005em;
+}
+
+.navbar {
+  box-shadow: 0 1px 0 var(--ifm-toc-border-color);
+}
+
+.navbar__title {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.hero {
+  background: #f7f9fc;
+  color: #182536;
+}
+
+html[data-theme='dark'] .hero {
+  background: #151d29;
+  color: #edf3fa;
+}
+
+.hero__title {
+  letter-spacing: -0.045em;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+}
+
+.hero__subtitle {
+  max-width: 680px;
+  margin: 1.25rem auto 0;
+  color: #637286;
+  line-height: 1.8;
+  font-size: 1.08rem;
+}
+
+html[data-theme='dark'] .hero__subtitle {
+  color: #aab8c9;
+}
+
+.hero--primary {
+  padding: 6rem 1.5rem 5.5rem;
+}
+
+.home-intro {
+  padding: 4.5rem 0 5rem;
+}
+
+.section-heading {
+  margin-bottom: 0.65rem;
+  font-size: 1.65rem;
+  letter-spacing: -0.035em;
+}
+
+.section-description {
+  color: var(--ifm-color-emphasis-700);
+  max-width: 700px;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.topic-card {
+  display: block;
+  min-height: 160px;
+  padding: 1.35rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.topic-card:hover {
+  color: var(--ifm-font-color-base);
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(25, 45, 70, 0.07);
+}
+
+.topic-card__eyebrow {
+  color: var(--ifm-color-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topic-card h3 {
+  margin: 0.7rem 0 0.45rem;
+  font-size: 1.15rem;
+}
+
+.topic-card p {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.91rem;
+  line-height: 1.65;
+}
+
+.home-note {
+  margin-top: 3rem;
+  padding: 1.5rem 1.7rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+  border-radius: 0 8px 8px 0;
+}
+
+.markdown h1:first-child {
+  letter-spacing: -0.035em;
+}
+
+.markdown p,
+.markdown li {
+  line-height: 1.85;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+}
+
+.theme-doc-markdown,
+.blog-post {
+  max-width: 900px;
+}
+
+.pagination-nav__link {
+  border-radius: 8px;
+}
+
+.footer {
+  border-top: 1px solid var(--ifm-toc-border-color);
+}
+
+.footer--light {
+  background: #f7f9fc;
+}
+
+html[data-theme='dark'] .footer--light {
+  background: #151d29;
+}
+
+.header-github-link::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.2 3.1 1.58.1-.73.39-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.64.76.53A11.1 11.1 0 0 0 12 .9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 996px) {
+  .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero--primary {
+    padding: 4rem 1rem;
+  }
+}
