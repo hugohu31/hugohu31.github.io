@@ -1,8 +1,0 @@
-site:
-  name: Technical Knowledge Hub
-  title: Personal Technical Blog
-  url: https://hugohu31.github.io/
-  image_url: /img/logo.svg
-  page: true
-  socials:
-    github: hugohu31

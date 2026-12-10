@@ -27,40 +27,33 @@ const profile = {
       ),
     },
     {
-      name: 'Atocoder',
+      name: 'Atcoder',
       url: 'https://atcoder.jp/users/Basking',
       icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <polyline points="4 17 10 11 4 5" />
-          <line x1="12" y1="19" x2="20" y2="19" />
-        </svg>
+        <img
+          src="/img/atcoder.png"
+          alt="AtCoder"
+          style={{
+            height: '28px',
+            width: 'auto',
+            objectFit: 'contain',
+          }}
+        />
       ),
     },
     {
       name: 'Codeforces',
       url: 'https://codeforces.com/profile/Serpent_01',
       icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <line x1="4" y1="20" x2="4" y2="13" />
-          <line x1="10" y1="20" x2="10" y2="8" />
-          <line x1="16" y1="20" x2="16" y2="4" />
-          <line x1="21" y1="20" x2="21" y2="10" />
-        </svg>
+        <img
+          src="/img/codeforces.svg"
+          alt="Codeforces"
+          style={{
+            width: '30px',
+            height: '30px',
+            objectFit: 'contain',
+          }}
+        />
       ),
     },
   ],
@@ -75,7 +68,7 @@ function formatDate(date: string): string {
 }
 
 export default function Home(): React.JSX.Element {
-  const blogData = usePluginData('blog-global-data') as
+  const blogData = usePluginData('docs-global-data') as
     | { posts?: LatestPost[] }
     | undefined;
 
@@ -84,7 +77,7 @@ export default function Home(): React.JSX.Element {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
-    <Layout title="首页" description="技术知识库：算法、C++、Linux、网络与 GPU 计算。">
+    <Layout description="Basking Blog：算法、C++、Linux 与 GPU 计算。">
       <div className="home-page">
         <div className="fuwari-grid">
           <aside className="fuwari-sidebar">

@@ -593,3 +593,9 @@ article:has(.theme-doc-markdown) {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   padding: 1rem;
 }
+
+/* 右侧目录：长度自适应（不吸顶、不固定最大长度、不内部滚动） */
+[class*="tableOfContents"] {
+  position: static;
+  overflow: visible;
+}

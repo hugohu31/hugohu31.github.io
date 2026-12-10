@@ -4,7 +4,7 @@ import rehypeKatex from 'rehype-katex';
 import { themes } from 'prism-react-renderer';
 
 const config: Config = {
-  title: 'Technical Knowledge Hub',
+  title: 'Basking Blog',
   tagline: '记录、理解、构建',
   favicon: 'img/favicon.svg',
   url: 'https://hugohu31.github.io',
@@ -27,7 +27,7 @@ const config: Config = {
     defaultLocale: 'zh-CN',
     locales: ['zh-CN'],
   },
-  plugins: ['./plugins/blog-global-data', './plugins/tailwind'],
+  plugins: ['./plugins/docs-global-data', './plugins/tailwind'],
 
   themes: [
     '@docusaurus/theme-mermaid',
@@ -59,18 +59,7 @@ const config: Config = {
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
         },
-        blog: {
-          routeBasePath: 'blog',
-          showReadingTime: true,
-          blogSidebarTitle: '近期文章',
-          blogSidebarCount: 8,
-          postsPerPage: 10,
-          blogTitle: '技术博客',
-          blogDescription: '关于 C++、Linux、高性能网络、分布式系统与 GPU 计算的学习记录。',
-          editUrl: 'https://github.com/hugohu31/hugohu31.github.io/tree/main/',
-          remarkPlugins: [remarkMath],
-          rehypePlugins: [rehypeKatex],
-        },
+        blog: false,
         pages: {
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
@@ -96,8 +85,7 @@ const config: Config = {
     navbar: {
       title: '首页',
       items: [
-        { to: '/blog', label: '博客', position: 'left' },
-        { to: '/docs/intro', label: '知识库', position: 'left' },
+        { to: '/docs', label: '知识库', position: 'left' },
         { to: '/about', label: '关于', position: 'left' },
         { href: 'https://github.com/hugohu31', label: 'GitHub', position: 'right' },
         { type: 'search', position: 'right' },
