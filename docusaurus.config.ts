@@ -1,6 +1,7 @@
 import type { Config } from '@docusaurus/types';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { themes } from 'prism-react-renderer';
 
 const config: Config = {
   title: 'Technical Knowledge Hub',
@@ -10,6 +11,9 @@ const config: Config = {
   baseUrl: '/',
   organizationName: 'hugohu31',
   projectName: 'hugohu31.github.io',
+  stylesheets: [
+    'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap',
+  ],
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
   onBrokenLinks: 'throw',
@@ -23,6 +27,8 @@ const config: Config = {
     defaultLocale: 'zh-CN',
     locales: ['zh-CN'],
   },
+  plugins: ['./plugins/blog-global-data', './plugins/tailwind'],
+
   themes: [
     '@docusaurus/theme-mermaid',
     [
@@ -88,51 +94,18 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Technical Knowledge Hub',
-      logo: {
-        alt: 'Technical Knowledge Hub',
-        src: 'img/logo.svg',
-      },
+      title: '首页',
       items: [
-        { to: '/docs/intro', label: '知识库', position: 'left' },
         { to: '/blog', label: '博客', position: 'left' },
-        { to: '/docs/category/cpp', label: 'C++', position: 'left' },
-        { to: '/docs/category/linux', label: 'Linux', position: 'left' },
-        { to: '/docs/category/network', label: '高性能网络', position: 'left' },
-        { to: '/about', label: '关于', position: 'right' },
+        { to: '/docs/intro', label: '知识库', position: 'left' },
+        { to: '/about', label: '关于', position: 'left' },
+        { href: 'https://github.com/hugohu31', label: 'GitHub', position: 'right' },
         { type: 'search', position: 'right' },
-        {
-          href: 'https://github.com/hugohu31/hugohu31.github.io',
-          position: 'right',
-          className: 'header-github-link',
-          'aria-label': 'GitHub repository',
-        },
       ],
-    },
-    footer: {
-      style: 'light',
-      links: [
-        {
-          title: '知识体系',
-          items: [
-            { label: 'C++', to: '/docs/category/cpp' },
-            { label: 'Linux', to: '/docs/category/linux' },
-            { label: '高性能网络', to: '/docs/category/network' },
-            { label: '分布式系统', to: '/docs/category/distributed' },
-          ],
-        },
-        {
-          title: '站点',
-          items: [
-            { label: '技术博客', to: '/blog' },
-            { label: '关于本站', to: '/about' },
-            { label: 'GitHub', href: 'https://github.com/hugohu31/hugohu31.github.io' },
-          ],
-        },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} Technical Knowledge Hub. Built with Docusaurus.`,
     },
     prism: {
+      theme: themes.oneLight,
+      darkTheme: themes.oneDark,
       additionalLanguages: [
         'bash', 'cmake', 'cpp', 'docker', 'json', 'makefile', 'nginx',
         'powershell', 'protobuf', 'rust', 'sql', 'toml', 'yaml',

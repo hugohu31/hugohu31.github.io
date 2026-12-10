@@ -1,0 +1,7 @@
+label: 操作系统
+position: 5
+link:
+  type: generated-index
+  title: 操作系统
+  slug: /category/operating-system
+  description: 操作系统原理、进程管理、内存管理、文件系统与并发机制
