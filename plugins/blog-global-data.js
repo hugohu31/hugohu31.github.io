@@ -18,10 +18,6 @@ module.exports = function blogGlobalDataPlugin() {
             date: post.metadata.date,
             description: post.metadata.description ?? null,
             readingTime: post.metadata.readingTime ?? null,
-            tags: (post.metadata.tags ?? []).map((tag) => ({
-              label: tag.label,
-              permalink: tag.permalink,
-            })),
           })),
       });
     },

@@ -2,7 +2,6 @@
 slug: cuda-kernel-basics
 title: CUDA 编程模型与线程调度入门
 authors: [site]
-tags: [CUDA, GPU]
 description: 从 grid、block、warp 到内存层次，快速建立 CUDA 编程的整体心智模型。
 ---
 

@@ -2,7 +2,6 @@
 slug: cpp-value-categories
 title: C++ 值类别与移动语义
 authors: [site]
-tags: [C++, 语言]
 description: 值类别、右值引用与移动语义之间的关系，以及它们如何影响性能。
 ---
 

@@ -90,8 +90,8 @@ const config: Config = {
     image: 'img/social-card.svg',
     colorMode: {
       defaultMode: 'light',
-      disableSwitch: false,
-      respectPrefersColorScheme: true,
+      disableSwitch: true,
+      respectPrefersColorScheme: false,
     },
     navbar: {
       title: '首页',

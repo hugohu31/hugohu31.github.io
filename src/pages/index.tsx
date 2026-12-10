@@ -3,18 +3,12 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { usePluginData } from '@docusaurus/useGlobalData';
 
-interface BlogTag {
-  label: string;
-  permalink: string;
-}
-
 interface LatestPost {
   title: string;
   permalink: string;
   date: string;
   description?: string | null;
   readingTime?: number | null;
-  tags?: BlogTag[];
 }
 
 const profile = {
@@ -98,19 +92,6 @@ export default function Home(): React.JSX.Element {
     .slice()
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const tagMap = new Map<string, string>();
-  posts.forEach((post) =>
-    (post.tags ?? []).forEach((tag) => {
-      if (!tagMap.has(tag.label)) {
-        tagMap.set(tag.label, tag.permalink);
-      }
-    }),
-  );
-  const tagList = Array.from(tagMap.entries()).map(([label, permalink]) => ({
-    label,
-    permalink,
-  }));
-
   return (
     <Layout title="首页" description="技术知识库：算法、C++、Linux、网络与 GPU 计算。">
       <div className="home-page">
@@ -152,17 +133,6 @@ export default function Home(): React.JSX.Element {
                   ))}
                 </div>
               </div>
-
-              <div className="card-base card-shadow widget">
-                <div className="widget__title">标签</div>
-                <div className="widget__body tag-list">
-                  {tagList.map((tag) => (
-                    <Link className="tag-pill" to={tag.permalink} key={tag.label}>
-                      {tag.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
             </div>
           </aside>
 
@@ -190,28 +160,6 @@ export default function Home(): React.JSX.Element {
                     </svg>
                     {formatDate(post.date)}
                   </span>
-                  {(post.tags ?? []).length > 0 && (
-                    <span className="post-card__meta-item">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 5v5.59c0 .53.21 1.04.59 1.41l9.59 9.59a2 2 0 0 0 2.82 0l3.59-3.59a2 2 0 0 0 0-2.59Z" />
-                        <circle cx="7.5" cy="7.5" r="1" />
-                      </svg>
-                      {post.tags!.map((tag, i) => (
-                        <React.Fragment key={tag.label}>
-                          {i > 0 && <span style={{ margin: '0 0.35rem' }}>/</span>}
-                          <Link to={tag.permalink}>{tag.label}</Link>
-                        </React.Fragment>
-                      ))}
-                    </span>
-                  )}
                   {post.readingTime != null && (
                     <span className="post-card__meta-item">
                       <svg

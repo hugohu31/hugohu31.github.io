@@ -17,7 +17,7 @@
 
   --primary: oklch(0.70 0.14 var(--hue));
   --page-bg: oklch(0.95 0.01 var(--hue));
-  --card-bg: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.72);
 
   --btn-content: oklch(0.55 0.12 var(--hue));
   --btn-regular-bg: oklch(0.95 0.025 var(--hue));
@@ -84,11 +84,17 @@ html[data-theme='dark'] {
 
 html {
   scroll-behavior: smooth;
+  background-color: #ffffff;
+  background-image: linear-gradient(to right,
+      rgba(221, 214, 243, 0.5),
+      rgba(250, 172, 168, 0.5));
+  background-attachment: fixed;
 }
 
 body {
-  @apply bg-page text-ink font-sans;
+  @apply text-ink font-sans;
   letter-spacing: 0.005em;
+  background-color: transparent;
 }
 
 ::selection {
@@ -117,9 +123,7 @@ body {
 /* ===== 导航栏：浮动圆角卡片 ===== */
 
 .navbar {
-  @apply sticky top-0 z-[100] mx-auto h-[var(--ifm-navbar-height)] max-w-page
-    rounded-b-large border border-t-0 border-line bg-card
-    shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-[14px];
+  @apply sticky top-0 z-[100] mx-auto h-[var(--ifm-navbar-height)] max-w-page rounded-b-large border border-t-0 border-line bg-card shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-[14px];
 }
 
 .navbar__inner {
@@ -191,8 +195,7 @@ body {
 /* ===== 通用按钮 / 卡片 ===== */
 
 .btn-regular {
-  @apply inline-flex items-center justify-center rounded-lg bg-btn-bg text-btn
-    transition hover:bg-btn-bg-hover hover:text-primary active:scale-95;
+  @apply inline-flex items-center justify-center rounded-lg bg-btn-bg text-btn transition hover:bg-btn-bg-hover hover:text-primary active:scale-95;
 }
 
 .card-base {
@@ -201,6 +204,19 @@ body {
 
 .card-shadow {
   @apply shadow-[0_2px_8px_rgba(0,0,0,0.03)];
+}
+
+/* 毛玻璃效果：卡片半透明白 + 背景模糊 */
+.card-base,
+.post-card,
+.theme-doc-markdown,
+.table-of-contents,
+.theme-doc-sidebar-container .menu,
+.blog-list-page main article,
+.blog-post-page main article,
+.pagination-nav__link {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .link-underline {
@@ -249,8 +265,8 @@ body {
   @apply text-inherit;
 }
 
-.markdown ul > li::marker,
-.markdown ol > li::marker {
+.markdown ul>li::marker,
+.markdown ol>li::marker {
   @apply text-primary;
 }
 
@@ -278,7 +294,7 @@ body {
 /* ===== 首页：Fuwari 双栏布局 ===== */
 
 .home-page {
-  @apply bg-page pt-6;
+  @apply pt-6;
 }
 
 .fuwari-grid {
@@ -326,8 +342,7 @@ body {
 }
 
 .profile-card__link {
-  @apply inline-flex h-10 w-10 items-center justify-center rounded-lg bg-btn-bg
-    text-btn transition hover:scale-95 hover:bg-btn-bg-hover hover:text-primary;
+  @apply inline-flex h-10 w-10 items-center justify-center rounded-lg bg-btn-bg text-btn transition hover:scale-95 hover:bg-btn-bg-hover hover:text-primary;
 }
 
 .profile-card__link svg {
@@ -354,8 +369,7 @@ body {
 
 /* 分类列表项 */
 .category-item {
-  @apply flex h-10 w-full items-center justify-between rounded-lg pl-2
-    text-ink transition hover:bg-plain-hover hover:pl-3 hover:text-primary;
+  @apply flex h-10 w-full items-center justify-between rounded-lg pl-2 text-ink transition hover:bg-plain-hover hover:pl-3 hover:text-primary;
 }
 
 .category-item__label {
@@ -363,8 +377,7 @@ body {
 }
 
 .category-item__count {
-  @apply mr-2 inline-flex h-7 min-w-[2rem] items-center justify-center rounded-lg
-    bg-btn-bg px-2 text-sm font-bold text-btn;
+  @apply mr-2 inline-flex h-7 min-w-[2rem] items-center justify-center rounded-lg bg-btn-bg px-2 text-sm font-bold text-btn;
 }
 
 /* 标签 pill */
@@ -373,8 +386,7 @@ body {
 }
 
 .tag-pill {
-  @apply inline-flex h-8 items-center rounded-lg bg-btn-bg px-3 text-sm
-    text-btn transition hover:bg-btn-bg-hover hover:text-primary;
+  @apply inline-flex h-8 items-center rounded-lg bg-btn-bg px-3 text-sm text-btn transition hover:bg-btn-bg-hover hover:text-primary;
 }
 
 /* 文章列表 */
@@ -383,8 +395,7 @@ body {
 }
 
 .post-card {
-  @apply relative block rounded-large bg-card p-6 shadow-[0_2px_8px_rgba(0,0,0,0.03)]
-    transition hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)];
+  @apply relative block rounded-large bg-card p-6 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)];
 }
 
 .post-card__title {
@@ -455,22 +466,22 @@ body {
 
 /* ===== 博客文章页：隐藏左侧「近期文章」，加宽正文（保留右侧目录） ===== */
 
-.blog-post-page .container > .row > aside.col--3 {
+.blog-post-page .container>.row>aside.col--3 {
   display: none;
 }
 
-.blog-post-page .container > .row > main.col--7 {
+.blog-post-page .container>.row>main.col--7 {
   flex: 0 0 80%;
   max-width: 80%;
 }
 
-.blog-post-page .container > .row > div.col--2 {
+.blog-post-page .container>.row>div.col--2 {
   flex: 0 0 20%;
   max-width: 20%;
 }
 
 /* 博客文章正文：白色卡片包裹 */
-.blog-post-page .container > .row > main > article {
+.blog-post-page .container>.row>main>article {
   background: var(--card-bg);
   border-radius: var(--radius-large);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
@@ -478,8 +489,9 @@ body {
 }
 
 @media (max-width: 996px) {
-  .blog-post-page .container > .row > main.col--7,
-  .blog-post-page .container > .row > div.col--2 {
+
+  .blog-post-page .container>.row>main.col--7,
+  .blog-post-page .container>.row>div.col--2 {
     flex: 0 0 100%;
     max-width: 100%;
   }
@@ -487,12 +499,12 @@ body {
 
 /* ===== 博客列表页：文章与侧栏白卡片 ===== */
 
-.blog-list-page .container > .row > main.col--7 {
+.blog-list-page .container>.row>main.col--7 {
   flex: 0 0 75%;
   max-width: 75%;
 }
 
-.blog-list-page .container > .row > main > article {
+.blog-list-page .container>.row>main>article {
   background: var(--card-bg);
   border-radius: var(--radius-large);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
@@ -500,12 +512,12 @@ body {
   margin-bottom: 1.25rem !important;
 }
 
-.blog-list-page .container > .row > main > article h2 {
+.blog-list-page .container>.row>main>article h2 {
   font-size: 1.5rem;
   line-height: 1.4;
 }
 
-.blog-list-page .container > .row > aside > nav {
+.blog-list-page .container>.row>aside>nav {
   background: var(--card-bg);
   border-radius: var(--radius-large);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
@@ -520,7 +532,7 @@ body {
 }
 
 /* 右侧目录：常驻右列、吸顶，正文自动占满剩余宽度 */
-.row > .col--3:has(> .theme-doc-toc-desktop) {
+.row>.col--3:has(> .theme-doc-toc-desktop) {
   flex: 0 0 12.5rem;
   max-width: 12.5rem;
   padding-left: 1rem;
