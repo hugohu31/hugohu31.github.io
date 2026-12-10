@@ -123,7 +123,8 @@ body {
 /* ===== 导航栏：浮动圆角卡片 ===== */
 
 .navbar {
-  @apply sticky top-0 z-[100] mx-auto h-[var(--ifm-navbar-height)] max-w-page rounded-b-large border border-t-0 border-line bg-card shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-[14px];
+  @apply sticky top-0 z-[100] mx-auto h-[var(--ifm-navbar-height)] max-w-page rounded-b-large border border-t-0 border-line bg-card backdrop-blur-[14px];
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
 .navbar__inner {
@@ -203,7 +204,7 @@ body {
 }
 
 .card-shadow {
-  @apply shadow-[0_2px_8px_rgba(0,0,0,0.03)];
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 /* 毛玻璃效果：卡片半透明白 + 背景模糊 */
@@ -298,7 +299,8 @@ body {
 }
 
 .fuwari-grid {
-  @apply mx-auto grid max-w-page grid-cols-[17.5rem_minmax(0,1fr)] gap-4 px-4 pb-12;
+  @apply mx-auto grid max-w-page gap-4 px-4 pb-12;
+  grid-template-columns: 17.5rem minmax(0, 1fr);
 }
 
 .fuwari-sidebar {
@@ -395,7 +397,12 @@ body {
 }
 
 .post-card {
-  @apply relative block rounded-large bg-card p-6 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)];
+  @apply relative block rounded-large bg-card p-6 transition;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.post-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 .post-card__title {
@@ -546,8 +553,7 @@ body {
 }
 
 .theme-doc-sidebar-container [class*="sidebarViewport"] {
-  top: calc(var(--ifm-navbar-height) + 1rem);
-  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
+  position: static;
   height: auto;
 }
 

@@ -66,15 +66,6 @@ const profile = {
   ],
 };
 
-const categories = [
-  { title: 'C++', to: '/docs/category/cpp', count: 3 },
-  { title: 'Linux 与系统编程', to: '/docs/category/linux', count: 3 },
-  { title: '网络与 RDMA', to: '/docs/category/network', count: 5 },
-  { title: '分布式系统', to: '/docs/category/distributed', count: 2 },
-  { title: 'GPU 与 AI 基础设施', to: '/docs/category/gpu', count: 3 },
-  { title: '算法与数学', to: '/docs/category/algorithm', count: 2 },
-];
-
 function formatDate(date: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(date);
   if (!m) {
@@ -120,23 +111,14 @@ export default function Home(): React.JSX.Element {
                 ))}
               </div>
             </div>
-
-            <div className="fuwari-sidebar-sticky">
-              <div className="card-base card-shadow widget">
-                <div className="widget__title">分类</div>
-                <div className="widget__body">
-                  {categories.map((c) => (
-                    <Link className="category-item" to={c.to} key={c.title}>
-                      <span className="category-item__label">{c.title}</span>
-                      <span className="category-item__count">{c.count}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
           </aside>
 
           <main className="fuwari-main">
+            {posts.length === 0 && (
+              <p style={{ textAlign: 'center', padding: '2rem 0', opacity: 0.5 }}>
+                暂无文章，敬请期待。
+              </p>
+            )}
             {posts.map((post) => (
               <article className="post-card" key={post.permalink}>
                 <h2 className="post-card__title">

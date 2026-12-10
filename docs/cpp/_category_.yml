@@ -1,0 +1,7 @@
+label: C++
+position: 1
+link:
+  type: generated-index
+  title: C++
+  slug: /category/cpp
+  description: 语言、对象模型、模板、内存模型与现代 C++。
